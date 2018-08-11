@@ -133,7 +133,7 @@
             "TEMPLATE" : "lsb-qemu"
         },
         "beaglebone" : {
-            "MACHINE" : "beaglebone-yocto",
+            "MACHINE" : "beaglebone",
             "TEMPLATE" : "arch-hw",
             "step1" : {
                 "BBTARGETS" : "core-image-sato core-image-sato-dev core-image-sato-sdk core-image-minimal core-image-minimal-dev core-image-sato-sdk-ptest core-image-sato:do_populate_sdk"
@@ -144,7 +144,7 @@
             }
         },
         "beaglebone-lsb" : {
-            "MACHINE" : "beaglebone-yocto",
+            "MACHINE" : "beaglebone",
             "TEMPLATE" : "lsb-hw"
         },
         "qemuarm64" : {
