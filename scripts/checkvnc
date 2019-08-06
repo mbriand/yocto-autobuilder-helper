@@ -1,10 +1,33 @@
 #!/bin/sh
 #
-# check if vnc server is running, and if not, cleanup and restart
+# Description: checks if vnc server is running, and if not, cleanup and restart
+# 
+# Source this file if you want DISPLAY set to the result
+# Execute this file if you only want the "check and restart" behavior.
 #
-grep ':170D' /proc/net/tcp > /dev/null
-if [ $? != 0 ]; then
-    echo "Xvnc not running, attempting restart"
-    vncserver -kill :1
+unset DISPLAY
+
+checkvnc() {
+    for pid_file in ~/.vnc/*.pid; do
+        [ -f "$pid_file" ] || break
+        vnc_display=$(echo $(basename "$pid_file") | cut -f 1 -d '.')
+
+        # Test if running
+        kill -0 $(cat "$pid_file") > /dev/null
+        if [ $? == 0 ]; then
+            echo "Found running Xvnc server at $vnc_display"
+            DISPLAY=":$(echo $vnc_display | cut -d ':' -f 2)"
+            break
+        else
+            echo "Cleaning up display: $vnc_display"
+            vncserver -kill "$vnc_display"
+        fi
+    done
+}
+
+checkvnc
+if [ -z "$DISPLAY" ]; then
+    echo "Starting Xvnc"
     vncserver
+    checkvnc
 fi
