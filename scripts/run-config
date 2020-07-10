@@ -80,7 +80,11 @@ if args.target in ourconfig['overrides']:
 
 hp.printheader("Target task %s has %d steps" % (args.target, maxsteps))
 
-utils.setup_buildtools_tarball(ourconfig, args.workername, args.builddir + "/../buildtools")
+buildtools_path = os.path.realpath(args.builddir + "/../buildtools")
+if os.path.exists(buildtools_path):
+    runcmd([scriptsdir + "/../janitor/clobberdir", buildtools_path])
+
+utils.setup_buildtools_tarball(ourconfig, args.workername, buildtools_path)
 
 finalret = 0
 
