@@ -784,6 +784,20 @@
                 ]
             }
         },
+        "only-x11" : {
+            "MACHINE" : "qemux86-64",
+            "BBTARGETS" : "core-image-sato core-image-sato:do_populate_sdk core-image-sato:do_populate_sdk_ext core-image-sato-sdk",
+            "SANITYTARGETS" : "core-image-sato:do_testimage core-image-sato:do_testsdk core-image-sato:do_testsdkext core-image-sato-sdk:do_testimage",
+            "step1" : {
+                "shortname" : "Keep both wayland and opengl"
+            },
+            "step2" : {
+                "shortname" : "Remove wayland and opengl",
+                "extravars" : [
+                     "DISTRO_FEATURES:remove = 'opengl wayland'"
+                ]
+            }
+        },
         "musl-qemux86" : {
             "MACHINE" : "qemux86",
             "SDKMACHINE" : "x86_64",
