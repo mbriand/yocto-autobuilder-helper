@@ -326,6 +326,8 @@ if jcfg:
 elif args.phase == "finish" and args.stepname == "collect-results":
     if args.results_dir:
         hp.printheader("Running results collection")
+        hp.printheader(args.target)
+        hp.printheader(args.results_dir)
         runcmd([scriptsdir + "/collect-results", args.builddir, args.results_dir, args.target])
     sys.exit(0)
 
