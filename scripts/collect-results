@@ -17,3 +17,13 @@ if [ -e $WORKDIR/buildhistory ]; then
         $WORKDIR/../scripts/buildhistory-diff -p $WORKDIR/buildhistory ab-fetchrev > $DEST/$target/buildhistory.txt
     fi
 fi
+
+HSFILE=$WORKDIR/tmp/buildstats/*/host_stats
+
+if [ -e $HSFILE ]; then
+    mkdir -p $DEST/$target
+    cp $HSFILE $DEST/$target/
+else
+    ls $WORKDIR/tmp/buildstats/*/host_stats >> $DEST/$target/hsfail.log
+    echo "failed to copy hsfile" >> $DEST/$target/hsfail.log
+fi
