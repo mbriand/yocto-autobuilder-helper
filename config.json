@@ -92,7 +92,7 @@
             "extravars" : [
                 "BB_HEARTBEAT_EVENT = '5'",
                 "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
-                "BB_LOG_HOST_STAT_CMDS = 'asdf;'"
+                "BB_LOG_HOST_STAT_CMDS = 'flocker.sh 2 ${BUILDDIR}'"
             ]
         },
         "ptest-qemu" : {
