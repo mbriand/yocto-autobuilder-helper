@@ -20,9 +20,12 @@ fi
 
 HSFILE=$WORKDIR/tmp/buildstats/*/host_stats
 
+d=`date +%Y-%m-%d--%H-%M`
+
 if [ -e $HSFILE ]; then
-    mkdir -p $DEST/$target
-    cp $HSFILE $DEST/$target/
+    mkdir -p $DEST/$target/$d
+    cp $HSFILE $DEST/$target/$d
+    # grep for top and publish result to web ui
 else
     ls $WORKDIR/tmp/buildstats/*/host_stats >> $DEST/$target/hsfail.log
     echo "failed to copy hsfile" >> $DEST/$target/hsfail.log
