@@ -26,7 +26,7 @@ for f in $HSFILE; do
 	if [ -e $f ]; then
 	    mkdir -p $DEST/$target/$d
 	    cp $f $DEST/$target/$d
-	    mv $DEST/$target/$d/`basename $f` $DEST/$target/$d/`basename $f`.$step
+	    mv $DEST/$target/$d/`basename $f` $DEST/$target/$d/`basename $f`_$step.txt
 	    step=$((step+1))
 	    # grep for top and publish result to web ui
 	else
