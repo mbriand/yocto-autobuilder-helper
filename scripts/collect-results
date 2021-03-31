@@ -19,14 +19,18 @@ if [ -e $WORKDIR/buildhistory ]; then
 fi
 
 HSFILE=$WORKDIR/tmp/buildstats/*/host_stats
-echo $HSFILE
 d=`date +%Y-%m-%d--%H-%M`
 
-if [ -e $HSFILE ]; then
-    mkdir -p $DEST/$target/$d
-    cp $HSFILE $DEST/$target/$d
-    # grep for top and publish result to web ui
-else
-    ls $WORKDIR/tmp/buildstats/*/host_stats >> $DEST/$target/hsfail.log
-    echo "failed to copy hsfile" >> $DEST/$target/hsfail.log
-fi
+step=0
+for f in $HSFILE; do
+	if [ -e $f ]; then
+	    mkdir -p $DEST/$target/$d
+	    cp $f $DEST/$target/$d
+	    mv $DEST/$target/$d/`basename $f` $DEST/$target/$d/`basename $f`.$step
+	    step=$((step+1))
+	    # grep for top and publish result to web ui
+	else
+	    ls $WORKDIR/tmp/buildstats/*/host_stats >> $DEST/$target/hsfail.log
+	    echo "failed to copy hsfile" >> $DEST/$target/hsfail.log
+	fi
+done
