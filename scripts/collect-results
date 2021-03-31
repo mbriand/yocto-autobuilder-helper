@@ -19,7 +19,7 @@ if [ -e $WORKDIR/buildhistory ]; then
 fi
 
 HSFILE=$WORKDIR/tmp/buildstats/*/host_stats
-
+echo $HSFILE
 d=`date +%Y-%m-%d--%H-%M`
 
 if [ -e $HSFILE ]; then
