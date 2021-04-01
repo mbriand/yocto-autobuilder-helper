@@ -164,5 +164,5 @@ for build in sorted(os.listdir(path), key=keygen, reverse=True):
                         tf.write("\n")
 
 t = Template(index_templpate)
-with open(os.path.join(path, "index.html"), 'w') as f:
+with open(os.path.join(path, "latency_randy.html"), 'w') as f:
     f.write(t.render(entries = entries))
