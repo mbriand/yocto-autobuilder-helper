@@ -32,7 +32,7 @@ for f in $HSFILE; do
 	    if [ $? -eq 0 ]; then
 	    	mv $DEST/$target/$d/`basename $f` $DEST/$target/$d/`basename $f`_${step}_top.txt
 	    else
-	    	mv $DEST/$target/$d/`basename $f` $DEST/$target/$d/`basename $f`_${step}_no_top.txt
+	    	mv $DEST/$target/$d/`basename $f` $DEST/$target/$d/`basename $f`_${step}.txt
 	    fi
 	    step=$((step+1))
 	else
