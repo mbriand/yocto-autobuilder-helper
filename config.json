@@ -90,6 +90,15 @@
                 "SANITYTARGETS" : "core-image-full-cmdline:do_testimage core-image-sato:do_testimage core-image-sato-sdk:do_testimage"
             }
         },
+        "data-collect" : {
+            "BUILDINFO" : true,
+            "BBTARGETS" : "core-image-minimal",
+            "extravars" : [
+                "BB_HEARTBEAT_EVENT = '10'",
+                "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
+            ]
+        },
         "ptest-qemu" : {
             "BUILDINFO" : true,
             "BBTARGETS" : "core-image-sato-ptest",
@@ -242,6 +251,10 @@
                 "SANITYTARGETS" : "core-image-sato:do_testsdk"
             }
         },
+        "data-collector" : {
+            "MACHINE" : "qemux86-64",
+            "TEMPLATE" : "data-collect"
+        },
         "qemuarm" : {
             "MACHINE" : "qemuarm",
             "TEMPLATE" : "arch-qemu"
@@ -268,8 +281,8 @@
             }
         },
         "beaglebone-alt" : {
-            "MACHINE" : "beaglebone-yocto",
-            "TEMPLATE" : "altcfg-hw"
+            "MACHINE" : "qemux86-64",
+            "TEMPLATE" : "data-collect"
         },
         "qemuarm64" : {
             "MACHINE" : "qemuarm64",
@@ -933,7 +946,10 @@
                 "SANITYTARGETS" : "core-image-sato:do_testimage",
                 "extravars" : [
                     "IMAGE_INSTALL_append = ' logrotate'",
-                    "TEST_SUITES_append = ' logrotate'"
+                    "TEST_SUITES_append = ' logrotate'",
+                    "BB_HEARTBEAT_EVENT = '10'",
+                    "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                    "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
                 ]
             },
             "step2" : {
@@ -941,7 +957,10 @@
                 "SANITYTARGETS" : "core-image-sato:do_testimage",
                 "extravars" : [
                     "DISTRO_FEATURES_append = ' pam'",
-                    "TEST_SUITES_append = ' pam'"
+                    "TEST_SUITES_append = ' pam'",
+                    "BB_HEARTBEAT_EVENT = '10'",
+                    "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                    "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
                 ]
             },
             "step3" : {
@@ -950,7 +969,10 @@
                 "SANITYTARGETS" : "core-image-sato:do_testimage",
                 "extravars" : [
                     "IMAGE_INSTALL_append = ' service hello-mod'",
-                    "TEST_SUITES_append = ' skeletoninit'"
+                    "TEST_SUITES_append = ' skeletoninit'",
+                    "BB_HEARTBEAT_EVENT = '10'",
+                    "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                    "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
                 ],
                 "ADDLAYER" : ["${BUILDDIR}/../meta-skeleton"]
             },
@@ -961,7 +983,10 @@
                 "extravars" : [
                     "DISTRO_FEATURES_append = ' systemd'",
                     "VIRTUAL-RUNTIME_init_manager = 'systemd'",
-                    "TEST_SUITES_append = ' systemd'"
+                    "TEST_SUITES_append = ' systemd'",
+                    "BB_HEARTBEAT_EVENT = '10'",
+                    "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                    "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
                 ]
             },
             "step5" : {
@@ -970,7 +995,10 @@
                 "SANITYTARGETS" : "core-image-sato:do_testimage",
                 "extravars" : [
                     "DISTRO_FEATURES_append = ' systemd'",
-                    "VIRTUAL-RUNTIME_init_manager = 'sysvinit'"
+                    "VIRTUAL-RUNTIME_init_manager = 'sysvinit'",
+                    "BB_HEARTBEAT_EVENT = '10'",
+                    "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                    "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
                 ]
             },
             "step6" : {
@@ -981,7 +1009,10 @@
                     "TEST_SUITES_append = ' systemd'",
                     "DISTRO_FEATURES_append = ' systemd'",
                     "VIRTUAL-RUNTIME_init_manager = 'systemd'",
-                    "DISTRO_FEATURES_BACKFILL_CONSIDERED = 'sysvinit'"
+                    "DISTRO_FEATURES_BACKFILL_CONSIDERED = 'sysvinit'",
+                    "BB_HEARTBEAT_EVENT = '10'",
+                    "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                    "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
                 ]
             },
             "step7" : {
@@ -989,7 +1020,10 @@
                 "BBTARGETS" : "core-image-sato",
                 "SANITYTARGETS" : "core-image-sato:do_testimage",
                 "extravars" : [
-                    "PACKAGECONFIG_append_x86-64_pn-mesa = ' gallium-llvm gallium r600'"
+                    "PACKAGECONFIG_append_x86-64_pn-mesa = ' gallium-llvm gallium r600'",
+                    "BB_HEARTBEAT_EVENT = '10'",
+                    "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                    "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
                 ]
 
             }
@@ -1029,7 +1063,12 @@
             "TEMPLATE" : "trigger-build-posttrigger"
         },
         "a-full" : {
-            "TEMPLATE" : "trigger-build"
+            "TEMPLATE" : "trigger-build",
+            "extravars" : [
+                "BB_HEARTBEAT_EVENT = '10'",
+                "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
+                "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
+            ]
         },
         "a-full-posttrigger" : {
             "TEMPLATE" : "trigger-build-posttrigger"
