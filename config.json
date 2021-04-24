@@ -58,7 +58,7 @@
             "RUNQEMU_TMPFS_DIR = '/home/pokybuild/tmp'",
             "BB_HEARTBEAT_EVENT = '10'",
             "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
-            "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100'"
+            "BB_LOG_HOST_STAT_CMDS = 'oe-time-dd-test.sh 100 ${TMPDIR}'"
         ]
     },
     "templates" : {
