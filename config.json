@@ -770,6 +770,13 @@
                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-gplv2"]
             }
         },
+        "check-layer-nightly" : {
+            "NEEDREPOS" : ["poky", "meta-intel"],
+            "step1" : {
+                "shortname" : "Test meta-intel YP Compatibility",
+                "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-intel"]
+            }
+        },
         "meta-mingw" : {
             "NEEDREPOS" : ["poky", "meta-mingw"],
             "MACHINE" : "qemux86",
@@ -981,7 +988,8 @@
         "meta-intel" : {
             "url" : "git://git.yoctoproject.org/meta-intel",
             "branch" : "master",
-            "revision" : "HEAD"
+            "revision" : "HEAD",
+            "no-layer-add" : true
         },
         "oecore" : {"url" : "git://git.openembedded.org/openembedded-core",
             "branch" : "master",
