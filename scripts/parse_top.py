@@ -122,7 +122,9 @@ def main():
         
     dest = sys.argv[1]
     target = sys.argv[2]
+    host_data_dir = "intermittent_failure_host_data"
     directory = os.path.join(dest, target)
+    directory = os.path.join(directory, host_data_dir)
     for f in glob.glob(directory + "/*_top.txt"):
         outputs = list_top_outputs(f)
         short_summary, summary, kernel_summary = summarize_top(outputs)
