@@ -269,8 +269,12 @@
             "TEMPLATE" : "arch-hw",
             "step2" : {
                 "SDKMACHINE" : "x86_64",
-                "BBTARGETS" : "core-image-minimal:do_populate_sdk_ext core-image-sato:do_populate_sdk"
-            }
+                "BBTARGETS" : "core-image-minimal",
+		"SANITYTARGETS" : "core-image-minimal:do_testimage"
+            },
+	    "extravars" : [
+		    "TEST_QEMUBOOT_TIMEOUT = '1'"
+	    ]
         },
         "beaglebone-alt" : {
             "MACHINE" : "beaglebone-yocto",
