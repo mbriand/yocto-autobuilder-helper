@@ -61,7 +61,7 @@
             "RUNQEMU_TMPFS_DIR = '/home/pokybuild/tmp'",
             "BB_HEARTBEAT_EVENT = '60'",
             "BB_LOG_HOST_STAT_ON_INTERVAL = '1'",
-            "BB_LOG_HOST_STAT_CMDS_INTERVAL = 'oe-time-dd-test.sh -c 100 -t 15'",
+            "BB_LOG_HOST_STAT_CMDS_INTERVAL = 'oe-time-dd-test.sh -c 10000000 -t 1'",
             "BB_LOG_HOST_STAT_ON_FAILURE = '1'",
             "BB_LOG_HOST_STAT_CMDS_FAILURE = 'oe-time-dd-test.sh -l'"
         ]
@@ -266,11 +266,14 @@
         },
         "beaglebone" : {
             "MACHINE" : "beaglebone-yocto",
-            "TEMPLATE" : "arch-hw",
-            "step2" : {
+            "step1" : {
                 "SDKMACHINE" : "x86_64",
-                "BBTARGETS" : "core-image-minimal:do_populate_sdk_ext core-image-sato:do_populate_sdk"
-            }
+                "BBTARGETS" : "core-image-minimal",
+		"SANITYTARGETS" : "core-image-minimal:do_testimage"
+            },
+	    "extravars" : [
+		    "TEST_QEMUBOOT_TIMEOUT = '1'"
+	    ]
         },
         "beaglebone-alt" : {
             "MACHINE" : "beaglebone-yocto",
