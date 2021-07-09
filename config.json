@@ -266,8 +266,7 @@
         },
         "beaglebone" : {
             "MACHINE" : "beaglebone-yocto",
-            "TEMPLATE" : "arch-hw",
-            "step2" : {
+            "step1" : {
                 "SDKMACHINE" : "x86_64",
                 "BBTARGETS" : "core-image-minimal",
 		"SANITYTARGETS" : "core-image-minimal:do_testimage"
