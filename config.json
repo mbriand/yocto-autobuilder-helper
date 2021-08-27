@@ -281,7 +281,6 @@
         },
         "beaglebone-alt" : {
             "MACHINE" : "beaglebone-yocto",
-            "TEMPLATE" : "altcfg-hw",
             "BBTARGETS" : "core-image-minimal",
             "SANITYTARGETS" : "core-image-minimal:do_testimage",
             "extravars" : [
