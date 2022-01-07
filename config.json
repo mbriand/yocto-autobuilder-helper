@@ -1048,6 +1048,36 @@
             "branch" : "master",
             "revision" : "HEAD",
             "no-layer-add" : true
+        },
+        "meta-arm" : {
+            "url" : "git://git.yoctoproject.org/meta-arm",
+            "branch" : "master",
+            "revision" : "HEAD",
+            "no-layer-add" : true
+        },
+        "meta-agl": {
+            "url" : "https://git.automotivelinux.org/AGL/meta-agl",
+            "branch" : "next",
+            "revision" : "HEAD",
+            "no-layer-add" : true
+        },
+        "meta-aws": {
+            "url" : "https://github.com/aws/meta-aws.git",
+            "branch" : "master",
+            "revision" : "HEAD",
+            "no-layer-add" : true
+        },
+        "meta-ti" : {
+            "url" : "git://git.yoctoproject.org/meta-ti",
+            "branch" : "master",
+            "revision" : "HEAD",
+            "no-layer-add" : true
+        },
+        "meta-security" : {
+            "url" : "git://git.yoctoproject.org/meta-security",
+            "branch" : "master",
+            "revision" : "HEAD",
+            "no-layer-add" : true
         }
 
     },
