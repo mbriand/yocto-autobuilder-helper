@@ -772,7 +772,7 @@
             }
         },
         "check-layer-nightly" : {
-            "NEEDREPOS" : ["poky", "meta-aws", "meta-intel", "meta-openembedded"],
+            "NEEDREPOS" : ["poky", "meta-openembedded", "meta-aws", "meta-intel"],
             "step1" : {
                 "shortname" : "Test meta-aws YP Compatibility",
                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-aws --dependency ../meta-openembedded/meta-oe ../meta-openembedded/meta-networking ../meta-openembedded/meta-python -n --no-auto-dependency"]
