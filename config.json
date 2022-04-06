@@ -953,7 +953,8 @@
             "step2" : {
                 "shortname": "Xen for qemuarm64",
                 "MACHINE": "qemuarm64",
-                "BBTARGETS" : "xen-image-minimal"
+                "BBTARGETS" : "xen-image-minimal",
+                "SANITYTARGETS" : "xen-image-minimal:do_testimage"
             },
             "step3" : {
                 "shortname": "Xen for qemuarm",
