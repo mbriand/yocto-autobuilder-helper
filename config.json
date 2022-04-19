@@ -395,9 +395,9 @@
                 },
             "step2": {
                 "shortname": "Build for generic-arm64",
-                "MACHINE": "generic-arm64",
+                "MACHINE": "qemu-generic-arm64",
                 "BBTARGETS": "core-image-minimal core-image-sato core-image-sato:do_populate_sdk",
-                "SANITYTARGETS" : "core-image-sato:do_testsdk"
+                "SANITYTARGETS" : "core-image-sato:do_testimage core-image-sato:do_testsdk"
             }
         },
         "meta-agl-core" : {
