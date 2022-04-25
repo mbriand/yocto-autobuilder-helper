@@ -911,10 +911,10 @@
                 "cd scripts; ./setup.sh; ECLIPSE_HOME=`pwd`/eclipse/ ./build.sh oxygen-master master development"
             ]
         },
-        "buildperf-ubuntu1604" : {
+        "buildperf-debian11" : {
             "TEMPLATE" : "buildperf"
         },
-        "buildperf-centos7" : {
+         "buildperf-alma8" : {
             "TEMPLATE" : "buildperf"
         },
         "auh" : {
