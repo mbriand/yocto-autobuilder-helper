@@ -825,7 +825,12 @@
             "step1" : {
                 "shortname": "Xen for qemux86-64",
                 "MACHINE": "qemux86-64",
-                "BBTARGETS" : "xen-image-minimal"
+                "BBTARGETS" : "xen-image-minimal",
+                "extravars" : [
+                    "require conf/multilib.conf",
+                    "MULTILIBS = 'multilib:lib32'",
+                    "DEFAULTTUNE_virtclass-multilib-lib32 = 'x86'"
+                ]
             },
             "step2" : {
                 "shortname": "Xen for qemuarm64",
