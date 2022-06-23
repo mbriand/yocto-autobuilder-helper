@@ -5,7 +5,7 @@
 
 import os, subprocess, sys
 
-def usagedir):
+def usagedir():
      print("Usage: " + sys.argv[0] + " <src> <dest> <target>")
 
 def main():
