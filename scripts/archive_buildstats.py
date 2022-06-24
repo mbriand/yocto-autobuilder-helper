@@ -5,7 +5,7 @@
 
 import os, subprocess, sys
 
-def usagedir):
+def usagedir():
      print("Usage: " + sys.argv[0] + " <src> <dest> <target>")
     
 def main():
@@ -16,12 +16,14 @@ def main():
     builddir = sys.argv[1]
     dest = sys.argv[2]
     target = sys.argv[3]
+    directory = os.path.join(dest, target)
+    subprocess.run(["mkdir", "-p", directory])
 
     bsdir = os.path.join(builddir, "tmp/buildstats")
-    directory = os.path.join(dest, target)
-            
-    subprocess.run(["mkdir", "-p", directory])
-    # cp -a <path-to-worker-buildstats> <directory>
-    subprocess.run(["cp", "-a", bsdir, directory])            
+    os.chdir(bsdir)
+    for timestamp in os.listdir(bsdir):
+        print(timestamp)
+        subprocess.check_call("tar -I zstd -cf "+ timestamp+".tar.zst " + timestamp+"/*", shell=True)
+        subprocess.run(["mv", timestamp+".tar.zst", directory])    
 
 main()
