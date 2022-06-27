@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 #
 
-import os, subprocess, sys
+import os, subprocess, socket, sys
 
 def usagedir():
      print("Usage: " + sys.argv[0] + " <src> <dest> <target>")
@@ -16,14 +16,18 @@ def main():
     builddir = sys.argv[1]
     dest = sys.argv[2]
     target = sys.argv[3]
-    directory = os.path.join(dest, target)
-    subprocess.run(["mkdir", "-p", directory])
+    dest_bsdir = os.path.join(dest, target, "buildstats")
+    subprocess.run(["mkdir", "-p", dest_bsdir])
 
-    bsdir = os.path.join(builddir, "tmp/buildstats")
-    os.chdir(bsdir)
-    for timestamp in os.listdir(bsdir):
-        print(timestamp)
-        subprocess.check_call("tar -I zstd -cf "+ timestamp+".tar.zst " + timestamp+"/*", shell=True)
-        subprocess.run(["mv", timestamp+".tar.zst", directory])    
+    build_bsdir = os.path.join(builddir, "tmp/buildstats")
+    hostname = socket.gethostname()
+    os.chdir(build_bsdir)
+    for timestamp in os.listdir(build_bsdir):
+        if hostname:
+            output = hostname + "-" + timestamp + ".tar.zst"
+        else:
+            output = "nohostname-"+ timestamp + ".tar.zst"
+        subprocess.check_call("tar -I zstd -cf "+output+" "+timestamp+"/*", shell=True)
+        subprocess.run(["mv", output, dest_bsdir])
 
 main()
