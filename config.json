@@ -119,7 +119,10 @@
             "BBTARGETS" : "core-image-ptest-fast",
             "SANITYTARGETS" : "core-image-ptest-fast:do_testimage",
             "extravars" : [
-                "TEST_SUITES = 'ping ssh ptest'"
+                "TEST_SUITES = 'ping ssh ptest'",
+                "DISTRO_FEATURES:append = ' systemd'",
+                "VIRTUAL-RUNTIME_init_manager = 'systemd'",
+                "DISTRO_FEATURES_BACKFILL_CONSIDERED = 'sysvinit'"
             ]
         },
         "ltp-qemu" : {
