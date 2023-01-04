@@ -452,14 +452,14 @@
             "step1": {
                 "shortname": "Build for qemux86-64",
                 "MACHINE": "qemux86-64",
-                "BBTARGETS": "core-image-sato",
-                "SANITYTARGETS" : "core-image-sato:do_testimage"
+                "BBTARGETS": "core-image-sato-sdk",
+                "SANITYTARGETS" : "core-image-sato-sdk:do_testimage"
             },
             "step2": {
                 "shortname": "Build for qemuarm64",
                 "MACHINE": "qemuarm64",
-                "BBTARGETS": "core-image-sato",
-                "SANITYTARGETS" : "core-image-sato:do_testimage"
+                "BBTARGETS": "core-image-sato-sdk",
+                "SANITYTARGETS" : "core-image-sato-sdk:do_testimage"
             }
         },
        "bringup" : {
