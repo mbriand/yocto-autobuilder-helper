@@ -262,6 +262,7 @@ def fetchgitrepo(clonedir, repo, params, stashdir, depth=None):
     else:
         print("Cloning from origin to %s..." % sharedrepo)
         flush()
+        print("%s" % str(["git", "clone", params["url"], sharedrepo] + depthopt))
         subprocess.check_call(["git", "clone", params["url"], sharedrepo] + depthopt)
 
     print("Updating checkout...")
