@@ -833,6 +833,25 @@
                 "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-openembedded --no-auto-dependency"]
             }
         },
+        "metrics" : {
+            "NEEDREPOS" : ["poky"],
+            "extravars" : [
+                "INHERIT += 'cve-check'",
+                "BB_DISKMON_DIRS = ''",
+                "CVE_CHECK_FORMAT_JSON = '1'",
+                "CVE_CHECK_SHOW_WARNINGS = '0'",
+                "CVE_DB_UPDATE_INTERVAL = '21600'",
+                "BB_SERVER_TIMEOUT = '0'"
+            ],
+            "step1" : {
+                "shortname" : "Generating patch metrics",
+                "EXTRACMDS" : ["../../yocto-autobuilder-helper/scripts/run-patchmetrics ../ ../meta/ ${HELPERRESULTSDIR}/../../patchmetrics . ${HELPERBRANCHNAME}"]
+            },
+            "step2" : {
+                "shortname" : "Running CVE checks",
+                "EXTRACMDS" : ["../../yocto-autobuilder-helper/scripts/run-cvecheck ../ ../meta/ ${HELPERRESULTSDIR}/../../patchmetrics . ${HELPERBRANCHNAME}"]
+            }
+        },
         "meta-mingw" : {
             "NEEDREPOS" : ["poky", "meta-mingw"],
             "MACHINE" : "qemux86",
