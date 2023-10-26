@@ -1074,6 +1074,10 @@
                 "${BUILDDIR}/../meta-openembedded/meta-initramfs",
                 "${BUILDDIR}/../meta-openembedded/meta-webserver"
             ],
+            "extravars" : [ 
+                "PNBLACKLIST[dvb-apps] = '1'",
+                "PNBLACKLIST[tvheadend] = '1'"
+            ],
             "step1" : {
                 "shortname" : "Sources pre-fetching",
                 "BBTARGETS" : "universe -c fetch -k",
