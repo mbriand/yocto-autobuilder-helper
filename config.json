@@ -1231,6 +1231,7 @@
         "perf-centos7*" : "${BUILDTOOLS_URL}",
         "opensuse153*" : "${BUILDTOOLS_URL}",
         "opensuse154*" : "${BUILDTOOLS_URL}",
-        "rocky9*" : "${BUILDTOOLS_URL}"
+        "rocky9*" : "${BUILDTOOLS_URL}",
+        "ubuntu2204*" : "${BUILDTOOLS_URL}"
     }
 }
