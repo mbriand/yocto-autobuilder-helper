@@ -1506,7 +1506,7 @@
     "repo-defaults" : {
         "poky" : {
             "url" : "ssh://git@push.yoctoproject.org/poky",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD",
             "checkout-dirname" : ".",
             "no-layer-add" : true,
@@ -1514,12 +1514,12 @@
         },
         "meta-intel" : {
             "url" : "ssh://git@push.yoctoproject.org/meta-intel",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
         "oecore" : {"url" : "ssh://git@push.openembedded.org/openembedded-core",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD",
             "checkout-dirname" : ".",
             "no-layer-add" : true,
@@ -1527,7 +1527,7 @@
         },
         "bitbake" : {
             "url" : "ssh://git@push.openembedded.org/bitbake",
-            "branch" : "master",
+            "branch" : "2.6",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
@@ -1547,7 +1547,7 @@
         },
         "meta-mingw" : {
             "url" : "ssh://git@push.yoctoproject.org/meta-mingw",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD"
         },
         "meta-gplv2" : {
@@ -1557,19 +1557,19 @@
         },
         "meta-virtualization" : {
             "url" : "ssh://git@push.yoctoproject.org/meta-virtualization",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
         "meta-openembedded" : {
             "url" : "ssh://git@push.openembedded.org/meta-openembedded",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
         "meta-arm" : {
             "url" : "ssh://git@push.yoctoproject.org/meta-arm",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
@@ -1581,7 +1581,7 @@
         },
         "meta-aws": {
             "url" : "https://github.com/aws/meta-aws.git",
-            "branch" : "master",
+            "branch" : "nanbield",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
