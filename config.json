@@ -1201,7 +1201,10 @@
             "NEEDREPOS" : ["poky", "meta-agl", "meta-arm", "meta-aws", "meta-intel", "meta-ti", "meta-openembedded", "meta-virtualization", "meta-clang", "meta-exein"],
             "step1" : {
                 "shortname" : "Test meta-exein YP Compatibility",
-                "EXTRACMDS" : ["yocto-check-layer-wrapper ../meta-exein --dependency ../meta-openembedded/meta-oe --no-auto-dependency"]
+                "extravars" : [
+                    "HOSTTOOLS:remove = 'clang llvm-strip'"
+                ],
+                "EXTRACMDS" : ["PATH=$PATH:${SCRIPTSDIR}/exein-path-intercepts yocto-check-layer-wrapper ../meta-exein --dependency ../meta-openembedded/meta-oe --no-auto-dependency"]
             }
         },
         "metrics" : {
@@ -1796,7 +1799,7 @@
         },
         "meta-exein" : {
             "url" : "https://github.com/exein-io/meta-exein-official",
-            "branch" : "master",
+            "branch" : "main",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
