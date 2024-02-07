@@ -1204,7 +1204,7 @@
                 "extravars" : [
                     "HOSTTOOLS:remove = 'clang llvm-strip'"
                 ],
-                "EXTRACMDS" : ["PATH=$PATH:${SCRIPTSDIR}/exein-path-intercepts yocto-check-layer-wrapper ../meta-exein --dependency ../meta-openembedded/meta-oe --no-auto-dependency"]
+                "EXTRACMDS" : ["export PATH=$PATH:${SCRIPTSDIR}/exein-path-intercepts; yocto-check-layer-wrapper ../meta-exein --dependency ../meta-openembedded/meta-oe --no-auto-dependency"]
             }
         },
         "metrics" : {
