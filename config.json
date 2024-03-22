@@ -752,11 +752,27 @@
         },
         "genericarm64" : {
             "MACHINE" : "genericarm64",
-            "TEMPLATE" : "arch-hw"
+            "TEMPLATE" : "arch-qemu-lite",
+            "step1" : {
+                "BBTARGETS" : "u-boot core-image-sato core-image-minimal core-image-full-cmdline core-image-sato:do_populate_sdk",
+                "SANITYTARGETS" : "core-image-minimal:do_testimage core-image-sato:do_testimage core-image-sato:do_testsdk",
+                "extravars": [
+                    "COMPATIBLE_MACHINE:pn-ssh-pregen-hostkeys:genericarm64 = 'genericarm64'",
+                    "TEST_RUNQEMUPARAMS += 'slirp'"
+                ]
+            }
         },
         "genericarm64-alt" : {
             "MACHINE" : "genericarm64",
-            "TEMPLATE" : "altcfg-hw"
+            "TEMPLATE" : "altcfg-qemu",
+            "step1" : {
+                "BBTARGETS" : "u-boot core-image-sato core-image-minimal core-image-full-cmdline core-image-sato:do_populate_sdk",
+                "SANITYTARGETS" : "core-image-minimal:do_testimage core-image-sato:do_testimage core-image-sato:do_testsdk",
+                "extravars": [
+                    "COMPATIBLE_MACHINE:pn-ssh-pregen-hostkeys:genericarm64 = 'genericarm64'",
+                    "TEST_RUNQEMUPARAMS += 'slirp'"
+                ]
+            }
         },
         "genericx86" : {
             "MACHINE" : "genericx86",
