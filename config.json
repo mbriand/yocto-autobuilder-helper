@@ -1284,7 +1284,7 @@
         },
         "meta-agl": {
             "url" : "https://git.automotivelinux.org/AGL/meta-agl",
-            "branch" : "master",
+            "branch" : "quillback",
             "revision" : "HEAD",
             "no-layer-add" : true
         },
