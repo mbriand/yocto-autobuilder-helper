@@ -95,7 +95,7 @@ if arch in ["qemuriscv32", "qemuriscv64", "qemuppc64"]:
     args.build_type = "full"
 if args.build_type == "quick":
     ourconfig["HELPERSTMACHTARGS"] = "-a -t machine"
-elif args.build_type == "full":
+if 1:
     if arch == "qemux86" or arch == "qemux86-64":
         ourconfig["HELPERSTMACHTARGS"] = "-a -t machine -t toolchain-system"
     else:
