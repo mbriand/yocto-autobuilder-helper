@@ -1894,6 +1894,11 @@
     },
     "buildtools" : {
         "ubuntu1804-arm-*" : "${BUILDTOOLS_ARM_URL}",
+        "ubuntu2404-vk-1" : "${BUILDTOOLS_URL}",
+        "ubuntu2404-vk-2" : "${BUILDTOOLS_URL}",
+        "ubuntu2404-vk-3" : "${BUILDTOOLS_URL}",
+        "ubuntu2404-vk-arm1" : "${BUILDTOOLS_ARM_URL}",
+        "ubuntu2404-vk-arm2" : "${BUILDTOOLS_ARM_URL}",
         "alma8*"       : "${BUILDTOOLS_URL}",
         "stream8*"     : "${BUILDTOOLS_URL}",
         "opensuse15*" : "${BUILDTOOLS_URL}",
