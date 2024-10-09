@@ -434,7 +434,7 @@ def setup_buildtools_tarball(ourconfig, workername, btdir, checkonly=False):
             bttarball, sha256 = bttarball.split(";")
         btdir = os.path.abspath(btdir)
         if not os.path.exists(btdir):
-            btdlpath = getconfig("BASE_SHAREDDIR", ourconfig) + "/buildtools/" + os.path.basename(bttarball)
+            btdlpath = getconfig("BASE_SHAREDDIR", ourconfig) + "/cluster-downloads-cache/" + os.path.basename(bttarball)
             print("Extracting buildtools %s" % bttarball)
             btlock = btdlpath + ".lock"
             if not os.path.exists(os.path.dirname(btdlpath)):
