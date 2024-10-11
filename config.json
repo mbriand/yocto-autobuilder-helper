@@ -24,7 +24,7 @@
     "BUILDPERF_STATEDIR" : "${BASE_HOMEDIR}/buildperf",
     "BUILDPERF_RESULTSDIR" : "${BASE_HOMEDIR}/buildperf-results",
 
-    "AUTOBUILDER_HASHSERV_RAWSOCKET" : "hashserv.yocto.io:8686",
+    "AUTOBUILDER_HASHSERV_RAWSOCKET" : "hashserv.yoctoproject.org:8688",
 
     "defaults" : {
         "NEEDREPOS" : ["poky"],
