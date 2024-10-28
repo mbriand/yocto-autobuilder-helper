@@ -1908,12 +1908,6 @@
             "branch" : "master",
             "revision" : "HEAD"
         },
-        "meta-ti" : {
-            "url" : "ssh://git@push.yoctoproject.org/meta-ti",
-            "branch" : "master",
-            "revision" : "HEAD",
-            "no-layer-add" : true
-        },
         "meta-security" : {
             "url" : "ssh://git@push.yoctoproject.org/meta-security",
             "branch" : "master",
