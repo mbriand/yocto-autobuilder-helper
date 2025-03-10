@@ -136,9 +136,12 @@ if jcfg:
 else:
     # If we're executing a specific step, check whether we buildtools is disabled for it
     buildtools = True
+    print("Here1 %s" % args.stepname)
     if args.stepname in ("build-targets", "cmds", "test-targets", "plain-cmds"):
         try:
+            print("Here2 %s" % args.phase)
             buildtools = utils.getconfigvar("NOBUILDTOOLS", ourconfig, args.target, int(args.phase))
+            print("Here3 %s" % buildtools)
         except ValueError:
             # Not an integer step phase
             pass
