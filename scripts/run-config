@@ -89,7 +89,7 @@ testmode = args.test
 # toolchain tests are run in system mode for x86, user mode for the other 
 # arches due to speed
 arch = args.target.replace("-tc", "")
-if arch == "qemux86" or arch == "qemux86-64":
+if arch in ("qemux86", "qemux86-64"):
     ourconfig["HELPERSTMACHTARGS"] = "-a -t machine -t toolchain-system"
 else:
     ourconfig["HELPERSTMACHTARGS"] = "-a -t machine -t toolchain-user"
