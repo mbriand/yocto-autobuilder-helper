@@ -129,7 +129,8 @@ first_sphinx_commit=84ccba0f4aff91528f764523fe1205a354c889ed
 # Get the latest branch from the active releases in BITBAKE_ACTIVE_RELEASES
 latest_branch="$(echo "$BITBAKE_ACTIVE_RELEASES" | cut -d',' -f1 | sort -V | tail -n 1)"
 
-for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --format '%(refname:lstrip=3)'); do
+# only those on contrib
+for branch in 1.48 1.50 1.52 2.0 2.2 2.4 2.6 2.8; do
     if [ "$branch" = "HEAD" ]; then
         continue
     fi
@@ -138,7 +139,7 @@ for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --for
     git checkout $branch
     git reset --hard
     git clean -ffdx
-    git checkout origin/master releases.rst set_versions.py sphinx-static/switchers.js.in Makefile conf.py
+    git checkout origin/agodard/bb-active-releases releases.rst set_versions.py sphinx-static/switchers.js.in Makefile conf.py
 
     # Pass this information to Bitbake so the docs gets built on the proper
     # version. See bitbake/doc/conf.py.
@@ -175,6 +176,8 @@ if [ "$PUBLISH" -ne 0 ]; then
     cd $outputdir
     rsync -irlp --checksum --ignore-times --delete bitbake docs@docs.yoctoproject.org:docs/
 fi
+
+exit 0
 
 cd $ypdocs
 
