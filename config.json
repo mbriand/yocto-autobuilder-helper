@@ -28,7 +28,7 @@
     "defaults" : {
         "NEEDREPOS" : ["bitbake"],
         "BBSETUP_DLDIR" : "${BASE_SHAREDDIR}/current_sources",
-        "BBSETUP_CONFIG" : ["poky-master", "poky"],
+        "BBSETUP_CONFIG" : ["poky-whinlatter", "poky"],
         "BBSETUP_FRAGMENTS" : [],
         "DISTRO" : "poky",
         "MACHINE" : "qemux86-64",
