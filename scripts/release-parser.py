@@ -10,7 +10,9 @@ from collections import defaultdict
 import datetime
 import semver
 
-GIT_REPO = "~/git/mirror/yocto-docs"
+GIT_REPO = sys.argv[1]
+
+print(f"Reading tag information in {GIT_REPO}")
 
 repo = Repo(GIT_REPO)
 
