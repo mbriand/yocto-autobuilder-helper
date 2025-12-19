@@ -1402,6 +1402,7 @@
             }
         },
         "indexing" : {
+            "NEEDREPOS": ["yocto-docs"],
             "step1" : {
                 "shortname" : "Generate non-release index",
                 "EXTRACMDS" : ["${SCRIPTSDIR}/generate-testresult-index.py ${BASE_SHAREDDIR}/pub/non-release/"]
