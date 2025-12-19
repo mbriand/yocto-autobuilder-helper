@@ -10,7 +10,7 @@ from collections import defaultdict
 import datetime
 import semver
 
-GIT_REPO = "~/git/mirror/poky"
+GIT_REPO = "~/git/mirror/yocto-docs"
 
 repo = Repo(GIT_REPO)
 
@@ -66,7 +66,7 @@ def get_git_tags():
         if (
             tags[-1].commit.committed_datetime
             >= repo.commit(
-                "73f103bf9b2cdf985464dc53bf4f1cfd71d4531f"
+                "f056d4fd95d45c53a89c893419eab0537c7e1ffd"
             ).committed_datetime
         ):
             download = "https://downloads.yoctoproject.org/releases/yocto/{}".format(
