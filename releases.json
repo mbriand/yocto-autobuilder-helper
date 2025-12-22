@@ -1,22 +1,33 @@
 [
   {
-    "series_version": "5.3",
+    "series_version": "6.0",
     "original_release_date": "",
     "latest_release_date": "",
-    "release_codename": "Whinlatter",
+    "release_codename": "Wrynose",
     "latest_tag": "",
-    "releases": [
-      "5.3_M1",
-      "5.3_M2"
-    ],
+    "releases": [],
     "status": "Active Development",
     "download": "",
     "series": "current"
   },
   {
+    "series_version": "5.3",
+    "original_release_date": "2025-11-26T17:14:07+00:00",
+    "latest_release_date": "2025-11-26T17:14:07+00:00",
+    "release_codename": "Whinlatter",
+    "latest_tag": "5.3.0",
+    "releases": [
+      "5.3"
+    ],
+    "status": "Stable Release until April 2026",
+    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-5.3",
+    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-5.3/RELEASENOTES",
+    "series": "current"
+  },
+  {
     "series_version": "5.2",
-    "original_release_date": "2025-04-23T19:50:52+01:00",
-    "latest_release_date": "2025-09-25T12:29:56-07:00",
+    "original_release_date": "2025-04-23T15:37:39+02:00",
+    "latest_release_date": "2025-09-12T16:48:58+02:00",
     "release_codename": "Walnascar",
     "latest_tag": "5.2.4",
     "releases": [
@@ -26,15 +37,15 @@
       "5.2.3",
       "5.2.4"
     ],
-    "status": "Stable Release until Nov 2025",
+    "status": "EOL",
     "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-5.2.4",
     "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-5.2.4/RELEASENOTES",
-    "series": "current"
+    "series": "previous"
   },
   {
     "series_version": "5.1",
-    "original_release_date": "2024-09-17T12:31:46+01:00",
-    "latest_release_date": "2025-03-22T07:09:10-07:00",
+    "original_release_date": "2024-09-03T10:35:52+02:00",
+    "latest_release_date": "2025-03-07T11:58:05+01:00",
     "release_codename": "Styhead",
     "latest_tag": "5.1.4",
     "releases": [
@@ -51,8 +62,8 @@
   },
   {
     "series_version": "5.0",
-    "original_release_date": "2024-04-18T17:14:22+01:00",
-    "latest_release_date": "2025-11-17T17:02:11-08:00",
+    "original_release_date": "2024-04-15T17:39:29+02:00",
+    "latest_release_date": "2025-10-27T17:07:07+01:00",
     "release_codename": "Scarthgap",
     "latest_tag": "5.0.14",
     "releases": [
@@ -79,8 +90,8 @@
   },
   {
     "series_version": "4.3",
-    "original_release_date": "2023-10-19T23:56:34+01:00",
-    "latest_release_date": "2024-03-28T07:20:58-10:00",
+    "original_release_date": "2023-10-06T09:59:00+02:00",
+    "latest_release_date": "2024-03-25T14:23:36+01:00",
     "release_codename": "Nanbield",
     "latest_tag": "4.3.4",
     "releases": [
@@ -97,8 +108,8 @@
   },
   {
     "series_version": "4.2",
-    "original_release_date": "2023-04-22T11:11:56+01:00",
-    "latest_release_date": "2023-11-13T14:19:27-10:00",
+    "original_release_date": "2023-04-22T10:42:18+01:00",
+    "latest_release_date": "2023-10-31T10:26:24+01:00",
     "release_codename": "Mickledore",
     "latest_tag": "4.2.4",
     "releases": [
@@ -115,8 +126,8 @@
   },
   {
     "series_version": "4.1",
-    "original_release_date": "2022-09-30T10:39:16+01:00",
-    "latest_release_date": "2023-04-28T04:13:28-10:00",
+    "original_release_date": "2022-10-06T10:22:27+02:00",
+    "latest_release_date": "2023-03-15T17:27:49+01:00",
     "release_codename": "Langdale",
     "latest_tag": "4.1.4",
     "releases": [
@@ -133,8 +144,8 @@
   },
   {
     "series_version": "4.0",
-    "original_release_date": "2022-04-16T14:31:04+01:00",
-    "latest_release_date": "2025-10-31T06:32:40-07:00",
+    "original_release_date": "2022-04-13T16:54:23+01:00",
+    "latest_release_date": "2025-10-27T17:09:19+01:00",
     "release_codename": "Kirkstone",
     "latest_tag": "4.0.31",
     "releases": [
@@ -178,8 +189,8 @@
   },
   {
     "series_version": "3.4",
-    "original_release_date": "2021-10-11T11:06:51+01:00",
-    "latest_release_date": "2022-05-03T21:56:57+01:00",
+    "original_release_date": "2021-10-22T19:02:35+02:00",
+    "latest_release_date": "2022-04-29T17:41:27+02:00",
     "release_codename": "Honister",
     "latest_tag": "3.4.4",
     "releases": [
@@ -196,8 +207,8 @@
   },
   {
     "series_version": "3.3",
-    "original_release_date": "2021-04-06T22:52:23+01:00",
-    "latest_release_date": "2022-04-16T23:03:46+01:00",
+    "original_release_date": "2021-04-15T22:10:07+12:00",
+    "latest_release_date": "2022-04-20T12:27:12+01:00",
     "release_codename": "Hardknott",
     "latest_tag": "3.3.6",
     "releases": [
@@ -216,8 +227,8 @@
   },
   {
     "series_version": "3.2",
-    "original_release_date": "2020-10-26T22:14:40+00:00",
-    "latest_release_date": "2021-05-06T11:20:41+01:00",
+    "original_release_date": "2020-11-12T13:04:03+00:00",
+    "latest_release_date": "2021-05-06T11:19:57+01:00",
     "release_codename": "Gatesgarth",
     "latest_tag": "3.2.4",
     "releases": [
@@ -234,8 +245,8 @@
   },
   {
     "series_version": "3.1",
-    "original_release_date": "2020-04-07T22:15:35+01:00",
-    "latest_release_date": "2024-04-15T19:16:15-07:00",
+    "original_release_date": "2020-04-07T15:17:11+01:00",
+    "latest_release_date": "2024-04-08T16:28:06+02:00",
     "release_codename": "Dunfell",
     "latest_tag": "3.1.33",
     "releases": [
@@ -281,9 +292,9 @@
   },
   {
     "series_version": "3.0",
-    "original_release_date": "2019-10-09T22:28:50+01:00",
-    "latest_release_date": "2020-08-14T17:56:00+01:00",
-    "release_codename": "Zeus",
+    "original_release_date": "2019-12-02T16:37:15-08:00",
+    "latest_release_date": "2020-08-16T00:00:04+01:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "3.0.4",
     "releases": [
       "3.0",
@@ -299,9 +310,9 @@
   },
   {
     "series_version": "2.7",
-    "original_release_date": "2019-04-14T21:29:15+01:00",
-    "latest_release_date": "2020-05-27T07:34:50+01:00",
-    "release_codename": "Warrior",
+    "original_release_date": "2019-05-01T15:43:58-07:00",
+    "latest_release_date": "2020-05-17T22:35:29+01:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "2.7.4",
     "releases": [
       "2.7",
@@ -317,9 +328,9 @@
   },
   {
     "series_version": "2.6",
-    "original_release_date": "2018-10-29T17:38:16+00:00",
-    "latest_release_date": "2019-10-17T16:45:38+01:00",
-    "release_codename": "Thud",
+    "original_release_date": "2018-11-15T14:57:31-08:00",
+    "latest_release_date": "2019-10-29T11:13:32-07:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "2.6.4",
     "releases": [
       "2.6",
@@ -335,9 +346,9 @@
   },
   {
     "series_version": "2.5",
-    "original_release_date": "2018-04-23T17:54:32+01:00",
-    "latest_release_date": "2019-03-27T23:22:02+00:00",
-    "release_codename": "Sumo",
+    "original_release_date": "2018-05-18T11:33:49-07:00",
+    "latest_release_date": "2019-03-12T09:51:09-06:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "2.5.3",
     "releases": [
       "2.5",
@@ -352,9 +363,9 @@
   },
   {
     "series_version": "2.4",
-    "original_release_date": "2017-10-16T23:54:31+01:00",
-    "latest_release_date": "2018-11-07T21:36:34+00:00",
-    "release_codename": "Rocko",
+    "original_release_date": "2017-10-16T09:33:13-07:00",
+    "latest_release_date": "2018-07-23T10:47:39-07:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "2.4.4",
     "releases": [
       "2.4",
@@ -370,9 +381,9 @@
   },
   {
     "series_version": "2.3",
-    "original_release_date": "2017-05-01T08:56:47+01:00",
-    "latest_release_date": "2018-05-16T14:27:50+01:00",
-    "release_codename": "Pyro",
+    "original_release_date": "2017-05-09T15:13:40-07:00",
+    "latest_release_date": "2018-01-22T11:14:15-08:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "2.3.4",
     "releases": [
       "2.3",
@@ -388,27 +399,26 @@
   },
   {
     "series_version": "2.2",
-    "original_release_date": "2016-10-26T11:11:10+01:00",
-    "latest_release_date": "2018-05-24T09:18:16+01:00",
-    "release_codename": "Morty",
-    "latest_tag": "2.2.4",
+    "original_release_date": "2016-10-21T13:55:32-07:00",
+    "latest_release_date": "2018-01-18T15:35:58-08:00",
+    "release_codename": "BranchMissing",
+    "latest_tag": "2.2.3",
     "releases": [
       "2.2",
       "2.2.1",
       "2.2.2",
-      "2.2.3",
-      "2.2.4"
+      "2.2.3"
     ],
     "status": "EOL",
-    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-2.2.4",
-    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-2.2.4/RELEASENOTES",
+    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-2.2.3",
+    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-2.2.3/RELEASENOTES",
     "series": "previous"
   },
   {
     "series_version": "2.1",
-    "original_release_date": "2016-04-19T21:26:33+01:00",
-    "latest_release_date": "2017-06-27T13:46:39+01:00",
-    "release_codename": "Krogoth",
+    "original_release_date": "2016-04-20T07:27:43-07:00",
+    "latest_release_date": "2017-06-05T08:04:07-07:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "2.1.3",
     "releases": [
       "2.1",
@@ -423,9 +433,9 @@
   },
   {
     "series_version": "2.0",
-    "original_release_date": "2015-11-03T14:03:03+00:00",
-    "latest_release_date": "2016-12-06T22:49:08+00:00",
-    "release_codename": "Jethro",
+    "original_release_date": "2015-10-29T10:22:30-07:00",
+    "latest_release_date": "2016-11-18T09:42:09-08:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "2.0.3",
     "releases": [
       "2.0",
@@ -440,9 +450,9 @@
   },
   {
     "series_version": "1.8",
-    "original_release_date": "2015-04-10T14:47:50+01:00",
-    "latest_release_date": "2016-05-12T13:14:51+01:00",
-    "release_codename": "Fido",
+    "original_release_date": "2015-04-09T16:04:58-07:00",
+    "latest_release_date": "2016-03-11T13:11:41-08:00",
+    "release_codename": "BranchMissing",
     "latest_tag": "1.8.2",
     "releases": [
       "1.8",
@@ -456,8 +466,8 @@
   },
   {
     "series_version": "1.7",
-    "original_release_date": "2014-10-28T22:31:06+00:00",
-    "latest_release_date": "2015-09-29T14:56:15+01:00",
+    "original_release_date": "2014-10-28T15:02:47-07:00",
+    "latest_release_date": "2015-11-07T08:29:16-08:00",
     "release_codename": "Dizzy",
     "latest_tag": "1.7.3",
     "releases": [
@@ -473,8 +483,8 @@
   },
   {
     "series_version": "1.6",
-    "original_release_date": "2014-04-23T21:11:03+01:00",
-    "latest_release_date": "2015-05-13T13:28:56+01:00",
+    "original_release_date": "2014-04-23T11:35:25-07:00",
+    "latest_release_date": "2015-04-28T08:16:57-07:00",
     "release_codename": "Daisy",
     "latest_tag": "1.6.3",
     "releases": [
@@ -490,8 +500,8 @@
   },
   {
     "series_version": "1.5",
-    "original_release_date": "2013-10-08T16:33:43+01:00",
-    "latest_release_date": "2014-12-09T15:11:29+00:00",
+    "original_release_date": "2013-10-07T13:34:44-07:00",
+    "latest_release_date": "2014-11-24T18:26:50-06:00",
     "release_codename": "Dora",
     "latest_tag": "1.5.4",
     "releases": [
@@ -508,40 +518,59 @@
   },
   {
     "series_version": "1.4",
-    "original_release_date": "2013-04-18T22:02:46+01:00",
-    "latest_release_date": "2014-05-12T21:32:45+01:00",
-    "release_codename": "Dylan",
-    "latest_tag": "1.4.4",
+    "original_release_date": "2013-04-17T13:11:04-07:00",
+    "latest_release_date": "2014-06-18T10:51:01+03:00",
+    "release_codename": "BranchMissing",
+    "latest_tag": "1.4.5",
     "releases": [
       "1.4",
       "1.4.1",
       "1.4.2",
       "1.4.3",
-      "1.4.4"
+      "1.4.4",
+      "1.4.5"
     ],
     "status": "EOL",
-    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.4.4",
-    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.4.4/RELEASENOTES",
+    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.4.5",
+    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.4.5/RELEASENOTES",
+    "series": "previous"
+  },
+  {
+    "series_version": "1.3",
+    "original_release_date": "2012-10-22T14:22:09-07:00",
+    "latest_release_date": "2018-03-29T14:40:51-07:00",
+    "release_codename": "Danny",
+    "latest_tag": "1.3.2",
+    "releases": [
+      "1.3",
+      "1.3.1",
+      "1.3.2"
+    ],
+    "status": "EOL",
+    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.3.2",
+    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.3.2/RELEASENOTES",
     "series": "previous"
   },
   {
     "series_version": "1.2",
-    "original_release_date": "2012-04-24T10:21:45+01:00",
-    "latest_release_date": "2012-04-24T10:21:45+01:00",
+    "original_release_date": "2012-07-19T06:58:24-07:00",
+    "latest_release_date": "2018-03-30T10:37:45-07:00",
     "release_codename": "Denzil",
-    "latest_tag": "1.2.0",
+    "latest_tag": "1.2.2",
     "releases": [
-      "1.2"
+      "1.2",
+      "1.2.1",
+      "1.2.2"
     ],
     "status": "EOL",
-    "download": "",
-    "release_notes": "",
+    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.2.2",
+    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.2.2/RELEASENOTES",
     "series": "previous"
   },
   {
     "series_version": "1.1",
-    "original_release_date": "2011-10-14T00:33:59+01:00",
-    "latest_release_date": "2012-06-29T14:59:27+01:00",
+    "original_release_date": "2011-10-05T12:07:29-07:00",
+    "latest_release_date": "2018-03-30T11:21:43-07:00",
     "release_codename": "Edison",
     "latest_tag": "1.1.2",
     "releases": [
@@ -550,18 +579,34 @@
       "1.1.2"
     ],
     "status": "EOL",
-    "download": "",
-    "release_notes": "",
+    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.1.2",
+    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.1.2/RELEASENOTES",
     "series": "previous"
   },
   {
     "series_version": "1.0",
-    "original_release_date": "2011-03-25T17:40:53+00:00",
-    "latest_release_date": "2011-03-25T17:40:53+00:00",
+    "original_release_date": "2011-03-25T17:40:04+00:00",
+    "latest_release_date": "2018-03-30T17:12:49-07:00",
     "release_codename": "Bernard",
-    "latest_tag": "1.0.0",
+    "latest_tag": "1.0.2",
     "releases": [
-      "1.0"
+      "1.0",
+      "1.0.1",
+      "1.0.2"
+    ],
+    "status": "EOL",
+    "download": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.0.2",
+    "release_notes": "https://downloads.yoctoproject.org/releases/yocto/yocto-1.0.2/RELEASENOTES",
+    "series": "previous"
+  },
+  {
+    "series_version": "0.9",
+    "original_release_date": "2010-10-22T13:56:31+01:00",
+    "latest_release_date": "2010-10-22T13:56:31+01:00",
+    "release_codename": "BranchMissing",
+    "latest_tag": "0.9.0",
+    "releases": [
+      "0.9"
     ],
     "status": "EOL",
     "download": "",
