@@ -786,7 +786,16 @@
         },
         "qemux86-tc" : {
             "MACHINE" : "qemux86",
-            "TEMPLATE" : "toolchain-qemu"
+            "BUILDINFO" : true,
+            "extravars" : [
+                "IMAGE_INSTALL:append = ' ssh-pregen-hostkeys'"
+            ],
+            "step1" : {
+                "shortname" : "Machine oe-selftest (only test_rust)",
+                "description" : "Only rust.RustSelfTestSystemEmulated.test_rust for BZ#16122",
+                "EXTRACMDS" : ["${SCRIPTSDIR}/checkvnc; DISPLAY=:1 oe-selftest -r rust.RustSelfTestSystemEmulated.test_rust -j 15"],
+                "ADDLAYER" : ["${BUILDDIR}/../meta-selftest"]
+            }
         },
         "qemux86-alt" : {
             "MACHINE" : "qemux86",
