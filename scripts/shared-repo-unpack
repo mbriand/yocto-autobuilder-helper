@@ -96,6 +96,7 @@ try:
            "--setting", "default", "top-dir-prefix",  os.path.dirname(os.path.dirname(args.abworkdir)),
            "--setting", "default", "top-dir-name", os.path.basename(os.path.dirname(args.abworkdir)),
            "--setting", "default", "dl-dir", bbs_dldir,
+           "--setting", "default", "common-sstate", "no",
            "--global-settings", args.abworkdir + "/settings.conf",
            "init",
            "--skip-selection", "machine",
