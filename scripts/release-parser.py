@@ -91,7 +91,7 @@ def get_git_tags():
             "series_version": re.sub(r"[^\d\.]", "", tags[0].name),
             "original_release_date": tags[0].commit.committed_datetime.isoformat(),
             "latest_release_date": latest_tag.commit.committed_datetime.isoformat(),
-            "release_codename": convert_name(tags[0]),
+            "release_codename": convert_name(latest_tag),
             "latest_tag": str(max(tag_names)),
             "releases": tag_strings,
             "status": status,
