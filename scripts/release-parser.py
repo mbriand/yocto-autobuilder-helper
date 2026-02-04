@@ -10,7 +10,7 @@ from collections import defaultdict
 import datetime
 import semver
 
-GIT_REPO = "~/git/mirror/poky"
+GIT_REPO = "~/git/mirror/yocto-docs"
 
 SUPPORTED_RELEASES = {
      "yocto-4.0": "LTS until Apr. 2026",
