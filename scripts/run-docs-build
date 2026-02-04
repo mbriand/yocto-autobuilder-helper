@@ -98,6 +98,13 @@ tar --exclude=eclipse -xJf ${docbookarchive_localpath}
 $scriptdir/docs_add_banner.py
 
 cd $bbdocs
+
+git remote add contrib https://git.openembedded.org/bitbake-contrib
+git fetch contrib contrib/agodard/bitbake-custom-switchers
+git checkout contrib/agodard/bitbake-custom-switchers
+git switch -
+git remote remove contrib
+
 mkdir $outputdir/bitbake
 
 # A decision was made to keep updating all the Sphinx generated docs for the moment,
@@ -124,7 +131,7 @@ for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --for
         git am -3 "${scriptdir}/docs-build-patches/bitbake/${branch}/"000*
     fi
 
-    git checkout origin/master releases.rst sphinx-static/switchers.js.in setversions.py
+    git checkout contrib/agodard/bitbake-custom-switchers releases.rst sphinx-static/switchers.js.in setversions.py
 
     (
         . $builddir/buildtools/environment-setup*
@@ -150,6 +157,10 @@ for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --for
     git reset --hard
     git clean -ffdx
 done
+
+sleep 3600
+
+exit 0
 
 if [ "$PUBLISH" -ne 0 ]; then
     # only sync bitbake folder for now. We need bitbake to be published first
