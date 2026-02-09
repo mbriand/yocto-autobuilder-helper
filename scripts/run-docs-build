@@ -23,7 +23,7 @@ ypdocs=$(realpath "$2/documentation/")
 bbdocs=$(realpath "$3/doc/")
 outputdir=$builddir/output
 scriptdir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
-PUBLISH=${PUBLISH:-1}
+PUBLISH=0
 sharedir=`jq -r '.["BASE_SHAREDDIR"]' < $HOME/config-local.json`
 # Modified 5.1 tools image to include rsvg, switch to next released version
 buildtools_url=${buildtools_url:-https://downloads.yoctoproject.org/releases/yocto/yocto-5.3/buildtools/x86_64-buildtools-docs-nativesdk-standalone-5.2.99%2Bsnapshot-8519978592483bb096ed5192fff7af6c887b799e.sh}
@@ -77,80 +77,80 @@ if [ -e /srv/autobuilder/valkyrie.yocto.io/ ]; then
     PATH=$PATH:${textooldir}/bin/x86_64-linux
 fi
 
-# Provide our own fonts.conf path to make fonts installed with tlmgr available
-# system-wide. It will pick up the fonts.conf file in this directory.
-# This is then used by rsvg-convert to pick up the Nimbus font when converting
-# files.
-export FONTCONFIG_PATH="$scriptdir/docsfontconfig"
-
-# Getting the old docbook built docs from an archive. Not rebuilding them.
-docbookarchive_localpath=${sharedir}/cluster-downloads-cache/`basename ${docbookarchive_url}`
-if [ ! -e ${docbookarchive_localpath} ]; then
-    mkdir -p `dirname ${docbookarchive_localpath}`
-    wget ${docbookarchive_url} -O ${docbookarchive_localpath}
-fi
-
-mkdir $outputdir
-cd $outputdir
-echo Extracing old content from archive
-tar --exclude=eclipse -xJf ${docbookarchive_localpath}
-
-$scriptdir/docs_add_banner.py
-
-cd $bbdocs
-mkdir $outputdir/bitbake
-
-# A decision was made to keep updating all the Sphinx generated docs for the moment,
-# even the ones corresponding to no longer supported releases
-# https://lists.yoctoproject.org/g/docs/message/2193
-# We copy the releases.rst file from master so that all versions of the docs
-# see the latest releases.
-first_sphinx_commit=84ccba0f4aff91528f764523fe1205a354c889ed
-
-latest_branch=$(git branch --remote --contains "$first_sphinx_commit" --format '%(refname:lstrip=3)' --sort='-version:refname' | grep --max-count=1 "[0-9]*\.[0-9]*")
-
-for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --format '%(refname:lstrip=3)'); do
-    if [ "$branch" = "HEAD" ]; then
-        continue
-    fi
-
-    echo Building bitbake $branch branch
-    git checkout $branch
-    git reset --hard
-    git clean -ffdx
-    git checkout origin/master releases.rst
-
-    (
-        . $builddir/buildtools/environment-setup*
-        make clean
-        SPHINXOPTS="-j auto" make publish
-    )
-
-    if [ "$branch" = "master-next" ]; then
-        branch="next"
-	mkdir $outputdir/bitbake/$branch
-    elif [ "$branch" = "master" ]; then
-        branch="dev"
-        mkdir $outputdir/bitbake/$branch
-    elif [ "$branch" = "$latest_branch" ]; then
-        branch=""
-        mkdir $outputdir/bitbake/$latest_branch
-        cp -r ./_build/final/* $outputdir/bitbake/$latest_branch
-    else
-	mkdir $outputdir/bitbake/$branch
-    fi
-
-    cp -r ./_build/final/* $outputdir/bitbake/$branch
-    git reset --hard
-    git clean -ffdx
-done
-
-if [ "$PUBLISH" -ne 0 ]; then
-    # only sync bitbake folder for now. We need bitbake to be published first
-    # since the bitbake intersphinx index will be downloaded to build yocto-docs
-    cd $outputdir
-    rsync -irlp --checksum --ignore-times --delete bitbake docs@docs.yoctoproject.org:docs/
-fi
+# # Provide our own fonts.conf path to make fonts installed with tlmgr available
+# # system-wide. It will pick up the fonts.conf file in this directory.
+# # This is then used by rsvg-convert to pick up the Nimbus font when converting
+# # files.
+# export FONTCONFIG_PATH="$scriptdir/docsfontconfig"
+# 
+# # Getting the old docbook built docs from an archive. Not rebuilding them.
+# docbookarchive_localpath=${sharedir}/cluster-downloads-cache/`basename ${docbookarchive_url}`
+# if [ ! -e ${docbookarchive_localpath} ]; then
+#     mkdir -p `dirname ${docbookarchive_localpath}`
+#     wget ${docbookarchive_url} -O ${docbookarchive_localpath}
+# fi
+# 
+# mkdir $outputdir
+# cd $outputdir
+# echo Extracing old content from archive
+# tar --exclude=eclipse -xJf ${docbookarchive_localpath}
+# 
+# $scriptdir/docs_add_banner.py
+# 
+# cd $bbdocs
+# mkdir $outputdir/bitbake
+# 
+# # A decision was made to keep updating all the Sphinx generated docs for the moment,
+# # even the ones corresponding to no longer supported releases
+# # https://lists.yoctoproject.org/g/docs/message/2193
+# # We copy the releases.rst file from master so that all versions of the docs
+# # see the latest releases.
+# first_sphinx_commit=84ccba0f4aff91528f764523fe1205a354c889ed
+# 
+# latest_branch=$(git branch --remote --contains "$first_sphinx_commit" --format '%(refname:lstrip=3)' --sort='-version:refname' | grep --max-count=1 "[0-9]*\.[0-9]*")
+# 
+# for branch in 1.46 $(git branch --remote --contains "$first_sphinx_commit" --format '%(refname:lstrip=3)'); do
+#     if [ "$branch" = "HEAD" ]; then
+#         continue
+#     fi
+# 
+#     echo Building bitbake $branch branch
+#     git checkout $branch
+#     git reset --hard
+#     git clean -ffdx
+#     git checkout origin/master releases.rst
+# 
+#     (
+#         . $builddir/buildtools/environment-setup*
+#         make clean
+#         SPHINXOPTS="-j auto" make publish
+#     )
+# 
+#     if [ "$branch" = "master-next" ]; then
+#         branch="next"
+# 	mkdir $outputdir/bitbake/$branch
+#     elif [ "$branch" = "master" ]; then
+#         branch="dev"
+#         mkdir $outputdir/bitbake/$branch
+#     elif [ "$branch" = "$latest_branch" ]; then
+#         branch=""
+#         mkdir $outputdir/bitbake/$latest_branch
+#         cp -r ./_build/final/* $outputdir/bitbake/$latest_branch
+#     else
+# 	mkdir $outputdir/bitbake/$branch
+#     fi
+# 
+#     cp -r ./_build/final/* $outputdir/bitbake/$branch
+#     git reset --hard
+#     git clean -ffdx
+# done
+# 
+# if [ "$PUBLISH" -ne 0 ]; then
+#     # only sync bitbake folder for now. We need bitbake to be published first
+#     # since the bitbake intersphinx index will be downloaded to build yocto-docs
+#     cd $outputdir
+#     rsync -irlp --checksum --ignore-times --delete bitbake docs@docs.yoctoproject.org:docs/
+# fi
 
 cd $ypdocs
 
@@ -161,7 +161,7 @@ first_dunfell_sphinx_commit=c25fe058b88b893b0d146f3ed27320b47cdec236
 
 ypdocsbranch=$(git symbolic-ref -q --short HEAD || git rev-parse HEAD)
 
-git checkout origin/master set_versions.py
+git checkout origin/contrib/agodard/fix-switchers-js set_versions.py
 #latest_tag=$(git tag --contains "$first_sphinx_commit" --contains "$first_dunfell_sphinx_commit" --sort="version:refname" 'yocto-*' | tail -1 | sed 's/yocto-//')
 latest_tag=$(./set_versions.py getlatest)
 git reset --hard
@@ -193,7 +193,7 @@ for branch in "$ypdocsbranch" dunfell $(git branch --remote --contains "$first_s
         git am "${scriptdir}/docs-build-patches/${branch}/"000*
     fi
 
-    git checkout origin/master sphinx-static/switchers.js.in set_versions.py
+    git checkout origin/contrib/agodard/fix-switchers-js sphinx-static/switchers.js.in set_versions.py
     if [ -e poky.yaml ]; then
         cp poky.yaml poky.yaml.in
     fi
@@ -206,7 +206,7 @@ for branch in "$ypdocsbranch" dunfell $(git branch --remote --contains "$first_s
             . $builddir/buildtools-old/environment-setup*
         fi
         make clean
-        SPHINXOPTS="-j auto" make publish
+        SPHINXOPTS="-j auto" make html singlehtml || true
     )
 
     # Strip yocto- from tag names
@@ -221,7 +221,8 @@ for branch in "$ypdocsbranch" dunfell $(git branch --remote --contains "$first_s
     elif [ "$branch" = "$latest_tag" ]; then
         branch=""
         mkdir -p $outputdir/$latest_tag
-        cp -r ./_build/final/* $outputdir/$latest_tag
+        cp -r ./_build/html/* $outputdir/$latest_tag || true
+        cp ./_build/singlehtml/index.html $outputdir/$latest_tag/singleindex.html || true
         echo Linking to $latest_tag as current
         ln -s $latest_tag $outputdir/current
     elif [ "$branch" = "transition" ]; then
@@ -230,14 +231,18 @@ for branch in "$ypdocsbranch" dunfell $(git branch --remote --contains "$first_s
 	mkdir -p $outputdir/$branch
     fi
 
-    cp -r ./_build/final/* $outputdir/$branch
+    cp -r ./_build/html/* $outputdir/$branch || true
+    cp ./_build/singlehtml/index.html $outputdir/$branch/singleindex.html || true
     git reset --hard
     git clean -ffdx
 done
 
-# Update bitbake switchers.js with the copy from master ypdocs
-cd $outputdir/bitbake
-find . -name switchers.js -exec cp $outputdir/current/_static/switchers.js {} \;
+sleep 3600
+exit 0
+
+# # Update bitbake switchers.js with the copy from master ypdocs
+# cd $outputdir/bitbake
+# find . -name switchers.js -exec cp $outputdir/current/_static/switchers.js {} \;
 
 if [ "$PUBLISH" -ne 0 ]; then
     cd $outputdir
