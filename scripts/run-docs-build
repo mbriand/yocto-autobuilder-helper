@@ -23,7 +23,7 @@ ypdocs=$(realpath "$2/documentation/")
 bbdocs=$(realpath "$3/doc/")
 outputdir=$builddir/output
 scriptdir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
-PUBLISH=${PUBLISH:-1}
+PUBLISH=0
 sharedir=`jq -r '.["BASE_SHAREDDIR"]' < $HOME/config-local.json`
 # Modified 5.1 tools image to include rsvg, switch to next released version
 buildtools_url=${buildtools_url:-https://downloads.yoctoproject.org/releases/yocto/milestones/yocto-6.0_M1/buildtools/x86_64-buildtools-docs-nativesdk-standalone-5.3.99%2Bsnapshot-6c31c2a731858108e790acaf38679a01b0d1a035.sh}
@@ -161,7 +161,7 @@ first_dunfell_sphinx_commit=c25fe058b88b893b0d146f3ed27320b47cdec236
 
 ypdocsbranch=$(git symbolic-ref -q --short HEAD || git rev-parse HEAD)
 
-git checkout origin/master set_versions.py
+git checkout origin/contrib/agodard/fix-switchers-js set_versions.py
 #latest_tag=$(git tag --contains "$first_sphinx_commit" --contains "$first_dunfell_sphinx_commit" --sort="version:refname" 'yocto-*' | tail -1 | sed 's/yocto-//')
 latest_tag=$(./set_versions.py getlatest)
 git reset --hard
@@ -193,7 +193,7 @@ for branch in "$ypdocsbranch" dunfell $(git branch --remote --contains "$first_s
         git apply -3 "${scriptdir}/docs-build-patches/${branch}/"000*
     fi
 
-    git checkout origin/master sphinx-static/switchers.js.in set_versions.py _templates/footer.html
+    git checkout origin/contrib/agodard/fix-switchers-js sphinx-static/switchers.js.in set_versions.py _templates/footer.html
     if [ -e poky.yaml ]; then
         cp poky.yaml poky.yaml.in
     fi
@@ -234,6 +234,9 @@ for branch in "$ypdocsbranch" dunfell $(git branch --remote --contains "$first_s
     git reset --hard
     git clean -ffdx
 done
+
+sleep 3600
+exit 0
 
 # Update bitbake switchers.js with the copy from master ypdocs
 cd $outputdir/bitbake
