@@ -1560,26 +1560,6 @@
                 "ADDLAYER" : ["${BUILDDIR}/../layers/openembedded-core/meta-skeleton"]
             },
             "step4" : {
-                "shortname" : "Systemd with sysvinit compat",
-                "BBTARGETS" : "core-image-sato",
-                "SANITYTARGETS" : "core-image-sato:do_testimage",
-                "extravars" : [
-                    "INIT_MANAGER = 'systemd'",
-                    "DISTRO_FEATURES_BACKFILL_CONSIDERED:remove = 'sysvinit'",
-                    "TEST_SUITES:append = ' systemd'"
-                ]
-            },
-            "step5" : {
-                "shortname" : "Sysvinit with systemd",
-                "BBTARGETS" : "core-image-sato",
-                "SANITYTARGETS" : "core-image-sato:do_testimage",
-                "extravars" : [
-                    "DISTRO_FEATURES:append = ' systemd usrmerge'",
-                    "ROOT_HOME = '/root'",
-                    "VIRTUAL-RUNTIME_init_manager = 'sysvinit'"
-                ]
-            },
-            "step6" : {
                 "shortname" : "Systemd",
                 "BBTARGETS" : "core-image-sato",
                 "SANITYTARGETS" : "core-image-sato:do_testimage",
@@ -1588,7 +1568,7 @@
                     "INIT_MANAGER = 'systemd'"
                 ]
             },
-            "step7" : {
+            "step5" : {
                 "shortname" : "Mesa gallium-llvm",
                 "BBTARGETS" : "core-image-sato",
                 "SANITYTARGETS" : "core-image-sato:do_testimage",
@@ -1596,7 +1576,7 @@
                     "PACKAGECONFIG:append:x86-64:pn-mesa = ' gallium-llvm gallium amd'"
                 ]
             },
-            "step8" : {
+            "step6" : {
                 "shortname" : "preempt-rt",
                 "BBTARGETS" : "core-image-full-cmdline",
                 "SANITYTARGETS" : "core-image-full-cmdline:do_testimage",
