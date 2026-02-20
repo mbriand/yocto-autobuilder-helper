@@ -127,7 +127,8 @@
             "BBTARGETS" : "core-image-ptest-python3-cffi",
             "SANITYTARGETS" : "core-image-ptest-python3-cffi:do_testimage",
             "extravars" : [
-                "TEST_SUITES = 'ping ssh ptest'"
+                "TEST_SUITES = 'ping ssh ptest'",
+                "PTEST_RUNNER_TIMEOUT:pn-core-image-ptest-python3-cffi = '600'"
             ]
         },
         "ptest-qemu-fast" : {
